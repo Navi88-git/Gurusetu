@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - GuruSetu</title>
+    <link rel="stylesheet" href="../css/global.css">
+
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>GuruSetu</h2>
+        <ul>
+    <li class="active" data-link="dashboard.html">Dashboard</li>
+    <li data-link="booking.html">My Sessions</li>
+    <li data-link="index.html">Find Mentors</li>
+    <li data-link="chat.html">Messages</li>
+    <li data-link="#">Profile</li>
+    <li data-link="login.html">Logout</li>
+</ul>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Top Bar -->
+        <div class="topbar">
+            <h1>Welcome, Avantika 👋</h1>
+            <div class="profile">AS</div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats">
+            <div class="card">
+                <h3>3</h3>
+                <p>Upcoming Sessions</p>
+            </div>
+
+            <div class="card">
+                <h3>12</h3>
+                <p>Completed Sessions</p>
+            </div>
+
+            <div class="card">
+                <h3>5</h3>
+                <p>Saved Mentors</p>
+            </div>
+        </div>
+
+        <!-- Upcoming Sessions Section -->
+        <div class="section">
+    <h2 id="welcomeText"></h2>
+
+<div id="studentSection" style="display:none;">
+    <h3>Student Dashboard</h3>
+    <p>Book sessions with mentors</p>
+</div>
+
+<div id="mentorSection" style="display:none;">
+    <h3>Mentor Dashboard</h3>
+    <p>View booked sessions</p>
+</div>
+
+<button onclick="logout()">Logout</button>
+
+<script src="../js/dashboard.js"></script>
+
+
+</body>
+</html>

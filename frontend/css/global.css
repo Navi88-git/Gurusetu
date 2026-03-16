@@ -1,0 +1,281 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+    text-align: center;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 80px;
+    background: white;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: black;
+}
+
+.btn-primary {
+    background: #5a67f2;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background: black;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.hero {
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 40px;
+}
+
+.companies {
+    padding: 40px 20px;
+    background: #fff;
+}
+
+.company-logos span {
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+.transform {
+    padding: 60px 20px;
+}
+
+.mentors {
+    padding: 60px 20px;
+}
+
+.mentor-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.mentor-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 220px;
+}
+
+.mentor-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.testimonials {
+    padding: 60px 20px;
+    background: #fff;
+}
+
+.testimonial-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.testimonial-card {
+    background: #f1f1f1;
+    padding: 20px;
+    width: 250px;
+    border-radius: 10px;
+}
+
+.cta {
+    padding: 80px 20px;
+}
+
+.footer {
+    padding: 20px;
+    background: black;
+    color: #333;
+}
+.footer {
+    background: #f3f3f3;
+    padding: 60px 80px;
+    text-align: left;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.footer-brand {
+    max-width: 250px;
+}
+
+.footer-brand h2 {
+    margin-bottom: 15px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-column h3 {
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+}
+
+.footer-column a:hover {
+    color: black;
+}
+/* Login Page */
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f4f6ff;
+}
+
+.login-box {
+    background: white;
+    padding: 40px;
+    width: 350px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.login-box h2 {
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.signup-text {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.signup-text a {
+    color: #5a67f2;
+    text-decoration: none;
+}
+.btn-cancel {
+    background: #ff4d4d;
+    color: white;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 8px;
+}
+.slots-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.slot {
+    padding: 8px 12px;
+    background: #e6f0ff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    border: 1px solid #4a90e2;
+}
+
+.slot.selected {
+    background: #4a90e2;
+    color: white;
+}
+
+.slot.booked {
+    background: #ddd;
+    cursor: not-allowed;
+    border: none;
+}
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.calendar-header button {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.calendar-day {
+    padding: 10px;
+    text-align: center;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #f2f4f8;
+}
+
+.calendar-day:hover {
+    background: #dbe9ff;
+}
+
+.calendar-day.selected {
+    background: #4a90e2;
+    color: white;
+}
+
+.calendar-day.disabled {
+    background: #eee;
+    color: #999;
+    cursor: not-allowed;
+}

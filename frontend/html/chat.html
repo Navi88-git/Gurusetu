@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Messages - GuruSetu</title>
+    <link rel="stylesheet" href="../css/chat.css">
+</head>
+<body>
+
+<div class="chat-container">
+
+    <!-- Left Sidebar -->
+    <div class="chat-sidebar">
+        <h3>Messages</h3>
+        <ul id="mentorList">
+            <li data-mentor="Rahul Mehta">Rahul Mehta</li>
+            <li data-mentor="Sarah Johnson">Sarah Johnson</li>
+            <li data-mentor="Amit Sharma">Amit Sharma</li>
+        </ul>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat-main">
+
+        <div class="chat-header">
+            <h4 id="chatWith">Select a mentor</h4>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="Type a message...">
+            <button id="sendBtn">Send</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/chat.js"></script>
+</body>
+</html>

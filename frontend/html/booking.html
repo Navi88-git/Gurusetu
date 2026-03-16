@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Session - GuruSetu</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>GuruSetu</h2>
+        <ul>
+            <li data-link="dashboard.html">Dashboard</li>
+            <li class="active" data-link="booking.html">My Sessions</li>
+            <li data-link="index.html">Find Mentors</li>
+            <li data-link="chat.html">Messages</li>
+            <li data-link="#">Profile</li>
+            <li data-link="login.html">Logout</li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <div class="topbar">
+            <h1>Book a Session</h1>
+            <div class="profile">AS</div>
+        </div>
+
+        <div class="booking-section">
+
+            <div class="booking-card">
+
+    <h3>Schedule a Session</h3>
+
+    <div class="input-group">
+        <label>Select Mentor</label>
+        <select id="mentorSelect" required>
+            <option value="">Choose Mentor</option>
+            <option value="Rahul Mehta|Software Engineer">Rahul Mehta - Software Engineer</option>
+            <option value="Sarah Johnson|Product Manager">Sarah Johnson - Product Manager</option>
+            <option value="Amit Sharma|Data Scientist">Amit Sharma - Data Scientist</option>
+        </select>
+    </div>
+<div class="input-group">
+    <label>Select Date</label>
+    <div class="calendar-header">
+        <button id="prevMonth">◀</button>
+        <h4 id="monthYear"></h4>
+        <button id="nextMonth">▶</button>
+    </div>
+    <div id="calendar" class="calendar-grid"></div>
+</div>
+
+
+    <div class="input-group">
+        <label>Available Time Slots</label>
+        <div id="timeSlots" class="slots-container"></div>
+    </div>
+
+    <button id="confirmBooking" class="btn-primary">
+        Confirm Booking
+    </button>
+
+</div>
+
+
+    </div>
+
+</div>
+
+<script src="../js/booking.js"></script>
+</body>
+</html>
