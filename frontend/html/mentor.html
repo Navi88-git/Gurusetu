@@ -10,214 +10,196 @@
 </head>
 <body>
 
-<!-- Navbar -->
-<nav class="navbar scrolled">
-  <div class="nav-container">
+<nav class="mentor-nav">
+  <div class="mentor-nav-container">
     <a href="index.html" class="nav-logo">
       <div class="logo-icon">G</div><span>GuruSetu</span>
     </a>
-    <div class="mentor-nav-links">
-      <button class="mentor-nav-tab active" data-tab="profile">My Profile</button>
-      <button class="mentor-nav-tab" data-tab="pathways">Pathways</button>
-      <button class="mentor-nav-tab" data-tab="students">Students</button>
-      <button class="mentor-nav-tab" data-tab="feedback">Async Feedback</button>
-    </div>
-    <a href="index.html" class="btn-ghost-sm">← Back</a>
+    <button class="mentor-nav-tab active" data-tab="profile">My Profile</button>
+    <button class="mentor-nav-tab" data-tab="pathways">Pathways</button>
+    <button class="mentor-nav-tab" data-tab="students">Students</button>
+    <button class="mentor-nav-tab" data-tab="feedback">Async Feedback</button>
+    <a href="index.html" class="btn-back-nav">← Back</a>
   </div>
 </nav>
 
-<!-- Mentor Profile Tab -->
+<!-- PROFILE TAB -->
 <section class="tab-section" id="tab-profile">
-  <div class="mentor-portal-layout">
-    <!-- Profile Hero -->
-    <div class="mentor-profile-hero">
-      <div class="profile-bg-glow"></div>
-      <div class="profile-content">
-        <div class="profile-avatar-wrap">
-          <img src="https://i.pravatar.cc/200?img=12" id="mentorAvatar" alt="Mentor">
-          <button class="edit-avatar-btn">📷</button>
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="profile-avatar-wrap">
+        <img src="https://i.pravatar.cc/200?img=12" id="mentorAvatar" alt="Mentor">
+        <div class="avatar-edit-btn" title="Change photo">📷</div>
+      </div>
+      <div class="profile-info">
+        <div class="verified-tag">✦ Verified Mentor</div>
+        <h1 id="mentorName">Arjun Mehta</h1>
+        <p id="mentorTitle">Product Manager · Microsoft</p>
+        <div class="skill-chips" id="profileTags">
+          <span class="skill-chip">Strategy</span>
+          <span class="skill-chip">Agile</span>
+          <span class="skill-chip">UX</span>
+          <span class="skill-chip">PRDs</span>
+          <span class="skill-chip">PM Interviews</span>
         </div>
-        <div class="profile-info">
-          <div class="profile-badge">Verified Mentor</div>
-          <h1 id="mentorName" contenteditable="false">Arjun Mehta</h1>
-          <p id="mentorTitle" contenteditable="false">Product Manager · Microsoft</p>
-          <p id="mentorBio" contenteditable="false" class="profile-bio">I help aspiring PMs break in from non-traditional backgrounds. 6 years of PM experience across B2B and consumer products. 98 students mentored, 85% goal achievement rate.</p>
-          <div class="profile-tags" id="profileTags">
-            <span>Strategy</span><span>Agile</span><span>UX</span><span>PRDs</span><span>PM Interviews</span>
-          </div>
-          <div class="profile-actions">
-            <button class="btn-edit-profile" id="editProfileBtn">✏️ Edit Profile</button>
-            <button class="btn-save-profile hidden" id="saveProfileBtn">✅ Save</button>
-            <button class="btn-share-profile">📤 Share Profile</button>
-          </div>
-        </div>
-        <div class="profile-stats-col">
-          <div class="profile-stat"><span class="ps-num">4.8</span><span class="ps-lbl">★ Rating</span></div>
-          <div class="profile-stat"><span class="ps-num">98</span><span class="ps-lbl">Students</span></div>
-          <div class="profile-stat"><span class="ps-num">85%</span><span class="ps-lbl">Goal Rate</span></div>
-          <div class="profile-stat"><span class="ps-num">6 yrs</span><span class="ps-lbl">Experience</span></div>
+        <div class="profile-actions">
+          <button class="btn-primary" id="editProfileBtn">✏️ Edit Profile</button>
+          <button class="btn-primary hidden" id="saveProfileBtn" style="background:var(--green);color:#001a10;box-shadow:0 8px 24px rgba(46,216,167,0.3)">✓ Save Changes</button>
+          <button class="btn-secondary" id="shareProfileBtn">📤 Share Profile</button>
         </div>
       </div>
     </div>
+    <p id="mentorBio">I help aspiring PMs break in from non-traditional backgrounds. 6 years of PM experience across B2B and consumer products. 98 students mentored, 85% goal achievement rate.</p>
+  </div>
 
-    <!-- Proof-of-Work Reviews -->
-    <div class="pow-reviews">
-      <h3>Student Reviews</h3>
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p>"Arjun's async feedback on my PRDs was incredibly detailed. Got my PM offer in 5 weeks."</p>
-          <div class="review-author"><img src="https://i.pravatar.cc/40?img=22" alt=""><strong>Aditi S.</strong></div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p>"The structured pathway made the difference. I wasn't just watching videos — I was building real skills."</p>
-          <div class="review-author"><img src="https://i.pravatar.cc/40?img=31" alt=""><strong>Karan M.</strong></div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p>"Best investment I made. Arjun doesn't just mentor — he coaches. Totally changed how I think about product."</p>
-          <div class="review-author"><img src="https://i.pravatar.cc/40?img=38" alt=""><strong>Sneha P.</strong></div>
-        </div>
+  <div class="profile-stats">
+    <div class="pstat accent"><span class="pstat-n">4.8</span><span class="pstat-l">★ Rating</span></div>
+    <div class="pstat gold"><span class="pstat-n">98</span><span class="pstat-l">Students</span></div>
+    <div class="pstat accent"><span class="pstat-n">85%</span><span class="pstat-l">Goal Rate</span></div>
+    <div class="pstat"><span class="pstat-n">6 yrs</span><span class="pstat-l">Experience</span></div>
+  </div>
+
+  <div class="reviews-section">
+    <h3>Student Reviews</h3>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Arjun's async feedback on my PRDs was incredibly detailed. Got my PM offer in 5 weeks."</p>
+        <div class="t-author" style="margin-top:14px"><img src="https://i.pravatar.cc/40?img=22" alt=""><strong>Aditi S.</strong></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The structured pathway made the difference. I wasn't just watching videos — I was building real skills."</p>
+        <div class="t-author" style="margin-top:14px"><img src="https://i.pravatar.cc/40?img=31" alt=""><strong>Karan M.</strong></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best investment I made. Arjun doesn't just mentor — he coaches. Totally changed how I think about product."</p>
+        <div class="t-author" style="margin-top:14px"><img src="https://i.pravatar.cc/40?img=38" alt=""><strong>Sneha P.</strong></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Pathways Tab -->
+<!-- PATHWAYS TAB -->
 <section class="tab-section hidden" id="tab-pathways">
-  <div class="portal-container">
-    <div class="portal-header">
-      <div>
-        <h2>My Pathways</h2>
-        <p>Each pathway is a structured 4-week mentorship program you run async.</p>
-      </div>
-      <button class="btn-create-pathway" id="createPathwayBtn">+ Create New Pathway</button>
+  <div class="section-header">
+    <div>
+      <h2>My Pathways</h2>
+      <p>Structured mentorship programs you run async — at your pace.</p>
     </div>
+    <button class="btn-primary" id="createPathwayBtn">+ Create Pathway</button>
+  </div>
 
-    <div class="pathways-grid" id="pathwaysGrid">
-      <!-- Sample existing pathways -->
-      <div class="pathway-card active-pathway">
-        <div class="pathway-card-header">
-          <div class="pathway-badge">Active · 12 enrolled</div>
-          <button class="pathway-menu-btn">⋯</button>
-        </div>
-        <div class="pathway-emoji">🧭</div>
-        <h3>PM Bootcamp: Non-Technical to PM</h3>
-        <p>4-week structured program covering PRDs, roadmapping, stakeholder management, and interview prep.</p>
-        <div class="pathway-tags"><span>Strategy</span><span>Agile</span><span>UX</span></div>
-        <div class="pathway-footer">
-          <div class="pathway-stat"><span>4 weeks</span><span>16 tasks</span></div>
-          <button class="pathway-edit-btn">Edit →</button>
-        </div>
+  <div class="create-pathway-form hidden" id="createPathwayForm">
+    <div class="form-header">
+      <h3>✨ Create New Pathway</h3>
+      <button class="form-close-btn" id="closePathwayForm">✕</button>
+    </div>
+    <div class="ai-goal-row">
+      <input type="text" class="ai-goal-input" id="pwAiGoal" placeholder="Describe the goal students will achieve (AI generates milestones)…">
+      <button class="btn-ai-gen" id="aiGenerateBtn">🤖 Generate Milestones</button>
+    </div>
+    <div class="ai-generated-preview hidden" id="aiGeneratedPreview"></div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Pathway Title</label>
+        <input type="text" class="form-input" id="pwTitle" placeholder="e.g. Data Science Internship Track">
       </div>
-
-      <div class="pathway-card">
-        <div class="pathway-card-header">
-          <div class="pathway-badge draft">Draft</div>
-          <button class="pathway-menu-btn">⋯</button>
-        </div>
-        <div class="pathway-emoji">📱</div>
-        <h3>Mobile PM: App Product Management</h3>
-        <p>Specialized track for PMs focused on mobile-first products, growth loops, and retention metrics.</p>
-        <div class="pathway-tags"><span>Mobile</span><span>Growth</span><span>Analytics</span></div>
-        <div class="pathway-footer">
-          <div class="pathway-stat"><span>4 weeks</span><span>0 enrolled</span></div>
-          <button class="pathway-edit-btn">Publish →</button>
-        </div>
+      <div class="form-group">
+        <label class="form-label">Duration</label>
+        <select class="form-input" id="pwDuration">
+          <option>2 weeks</option><option selected>4 weeks</option><option>6 weeks</option><option>8 weeks</option>
+        </select>
       </div>
-
-      <div class="pathway-card add-pathway-card" id="addPathwayCard">
-        <div class="add-pathway-icon">+</div>
-        <p>Create a new pathway</p>
+      <div class="form-group full">
+        <label class="form-label">Description</label>
+        <textarea class="form-textarea" id="pwDesc" placeholder="What will students achieve? What's included?"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Expertise Tags</label>
+        <input type="text" class="form-input" id="pwTags" placeholder="Python, ML, Statistics">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Max Students</label>
+        <input type="number" class="form-input" id="pwMax" value="10" min="1" max="50">
       </div>
     </div>
+    <div class="form-actions">
+      <button class="btn-cancel" id="cancelPathwayBtn">Cancel</button>
+      <button class="btn-save" id="savePathwayBtn">Save Pathway</button>
+    </div>
+  </div>
 
-    <!-- Create Pathway Modal -->
-    <div class="create-pathway-form hidden" id="createPathwayForm">
-      <div class="cpf-header">
-        <h3>✨ Create New Pathway</h3>
-        <button class="cpf-close" id="closePathwayForm">✕</button>
+  <div class="pathways-grid" id="pathwaysGrid">
+    <div class="pathway-card">
+      <div class="pathway-badge active">Active · 12 enrolled</div>
+      <div class="pathway-emoji">🧭</div>
+      <h3>PM Bootcamp: Non-Technical to PM</h3>
+      <p>4-week program covering PRDs, roadmapping, stakeholder management, and interview prep.</p>
+      <div class="pathway-footer">
+        <div class="pathway-stat"><span>4 weeks</span><span>16 tasks</span></div>
+        <button class="pathway-edit-btn" onclick="showToast('Opening pathway editor…','success')">Edit →</button>
       </div>
-      <div class="cpf-body">
-        <div class="form-row">
-          <label>Pathway Title</label>
-          <input type="text" id="pwTitle" placeholder="e.g. Data Science Internship Track">
-        </div>
-        <div class="form-row">
-          <label>Description</label>
-          <textarea id="pwDesc" rows="3" placeholder="What will students achieve in this pathway?"></textarea>
-        </div>
-        <div class="form-row">
-          <label>Duration</label>
-          <select id="pwDuration">
-            <option>2 weeks</option><option selected>4 weeks</option><option>6 weeks</option><option>8 weeks</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label>Your Expertise Tags (comma-separated)</label>
-          <input type="text" id="pwTags" placeholder="e.g. Python, ML, Statistics">
-        </div>
-        <div class="form-row">
-          <label>✨ Use AI to Generate Milestones</label>
-          <input type="text" id="pwAiGoal" placeholder="e.g. Help students crack data science interviews">
-          <button class="btn-ai-generate" id="aiGenerateBtn">🤖 Generate with AI</button>
-        </div>
-        <div class="ai-generated-preview hidden" id="aiGeneratedPreview"></div>
-        <div class="cpf-actions">
-          <button class="btn-create-pathway" id="savePathwayBtn">Save Pathway</button>
-          <button class="btn-ghost-btn" id="cancelPathwayBtn">Cancel</button>
-        </div>
+    </div>
+    <div class="pathway-card">
+      <div class="pathway-badge draft">Draft</div>
+      <div class="pathway-emoji">📱</div>
+      <h3>Mobile PM: App Product Management</h3>
+      <p>Specialized track for PMs focused on mobile-first products, growth loops, and retention.</p>
+      <div class="pathway-footer">
+        <div class="pathway-stat"><span>4 weeks</span><span>0 enrolled</span></div>
+        <button class="pathway-edit-btn" onclick="publishPathway(this)">Publish →</button>
       </div>
+    </div>
+    <div class="pathway-card add-card" id="addPathwayCard">
+      <div class="add-icon">+</div>
+      <div class="add-label">Create new pathway</div>
     </div>
   </div>
 </section>
 
-<!-- Students Tab -->
+<!-- STUDENTS TAB -->
 <section class="tab-section hidden" id="tab-students">
-  <div class="portal-container">
-    <div class="portal-header">
-      <div>
-        <h2>My Students</h2>
-        <p>Track progress, give feedback, and celebrate wins.</p>
-      </div>
-      <div class="students-filter">
-        <button class="filter-btn active">All (12)</button>
-        <button class="filter-btn">Active (9)</button>
-        <button class="filter-btn">Completed (3)</button>
-      </div>
+  <div class="section-header">
+    <div>
+      <h2>My Students</h2>
+      <p>Track progress, give feedback, and schedule sessions.</p>
     </div>
-
-    <div class="students-list" id="studentsList"></div>
   </div>
+  <div class="students-toolbar">
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">All <span class="students-count" id="countAll"></span></button>
+      <button class="filter-tab" data-filter="active">Active</button>
+      <button class="filter-tab" data-filter="completed">Completed</button>
+    </div>
+  </div>
+  <div class="students-list" id="studentsList"></div>
 </section>
 
-<!-- Async Feedback Tab -->
+<!-- ASYNC FEEDBACK TAB -->
 <section class="tab-section hidden" id="tab-feedback">
-  <div class="portal-container">
-    <div class="portal-header">
-      <div>
-        <h2>Async Feedback</h2>
-        <p>Drop voice notes, text feedback, or task reviews — on your schedule.</p>
-      </div>
-      <div class="feedback-badge">⚡ 3 pending</div>
+  <div class="section-header">
+    <div>
+      <h2>Async Feedback</h2>
+      <p>Review student submissions and drop rich feedback — on your schedule.</p>
     </div>
-
-    <div class="feedback-layout">
-      <div class="feedback-queue" id="feedbackQueue">
-        <div class="fq-header">Pending Reviews</div>
-        <!-- Populated by JS -->
-      </div>
-      <div class="feedback-composer" id="feedbackComposer">
-        <div class="composer-placeholder">
-          <div style="font-size:2.5rem;margin-bottom:12px">👈</div>
-          <p>Select a student submission to review</p>
-        </div>
+    <div style="background:rgba(255,95,109,0.12);border:1px solid rgba(255,95,109,0.25);color:var(--red);font-size:0.78rem;font-weight:700;padding:7px 16px;border-radius:100px">⚡ 3 pending</div>
+  </div>
+  <div class="feedback-layout">
+    <div class="feedback-queue" id="feedbackQueue">
+      <div class="fq-header"><h3>Pending Reviews</h3><div class="fq-badge">3 new</div></div>
+    </div>
+    <div class="feedback-composer" id="feedbackComposer">
+      <div class="composer-placeholder">
+        <div class="comp-icon">👈</div>
+        <p>Select a student submission from the queue to start reviewing</p>
       </div>
     </div>
   </div>
 </section>
 
 <script src="../js/mentor.js"></script>
+<script src="../js/booking.js"></script>
 </body>
 </html>
