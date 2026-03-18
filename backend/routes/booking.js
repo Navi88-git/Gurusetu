@@ -1,6 +1,6 @@
 const router  = require('express').Router();
-const Booking = require('/models/booking');
-const User    = require('/models/auth.js');
+const Booking = require('../models/booking');
+const User    = require('../models/user.js');
 const authMW  = require('../middleware/auth');
 
 router.post('/', authMW, async (req, res) => {

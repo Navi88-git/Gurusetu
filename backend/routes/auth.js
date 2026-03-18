@@ -1,7 +1,7 @@
 const router  = require('express').Router();
 const bcrypt  = require('bcryptjs');
 const jwt     = require('jsonwebtoken');
-const User    = require('../models/auth.js');
+const User    = require('../models/user.js');
 
 router.post('/register', async (req, res) => {
   try {

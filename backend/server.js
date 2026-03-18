@@ -16,11 +16,17 @@ app.use(express.json());
 
 // Serve frontend files
 app.use(express.static(path.join(__dirname, '../frontend')));
+app.use('/js', express.static(path.join(__dirname, '../js')));
+
+// Redirect root to index page
+app.get('/', (req, res) => {
+  res.redirect('/html/index.html');
+});
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/mentors', require('./routes/mentors'));
-app.use('/api/bookings', require('./routes/bookings'));
+app.use('/api/bookings', require('./routes/booking'));
 
 // Socket.io — Chat
 const chatRooms = {};
@@ -63,4 +69,4 @@ mongoose.connect(process.env.MONGO_URI)
   .catch(() => console.log('MongoDB offline — using mock data only'));
 
 const PORT = process.env.PORT || 5000;
-server.listen(PORT, () => console.log(`GuruSetu server running on http://localhost:${PORT}`));
+server.listen(PORT, '0.0.0.0', () => console.log(`GuruSetu server running on http://0.0.0.0:${PORT}`));

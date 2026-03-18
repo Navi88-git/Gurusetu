@@ -1,5 +1,5 @@
 const router = require('express').Router();
-const User   = require('/models/auth.js');
+const User   = require('../models/user.js');
 
 router.get('/', async (req, res) => {
   try {
