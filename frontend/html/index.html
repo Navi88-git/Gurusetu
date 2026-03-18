@@ -1,152 +1,439 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>GuruSetu</title>
-<link rel="stylesheet" href="../css/global.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuruSetu — Find Your Mentor, Achieve Your Goals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/lucide@latest/dist/lucide.css">
+  <link rel="stylesheet" href="../css/landing.css">
 </head>
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="logo">GuruSetu</div>
-        <ul class="nav-links">
-            <li><a href="#">Find Mentors</a></li>
-            <li><a href="#">Become a Mentor</a></li>
-            <li><a href="login.html">Login</a></li>
+<!-- Animated Background -->
+<canvas id="bgCanvas"></canvas>
+<div class="noise-overlay"></div>
 
-
-            <li><button class="btn-primary">Get Started</button></li>
-        </ul>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1>Reach your goals faster<br>with expert mentors</h1>
-        <p>Connect with industry professionals and book sessions instantly.</p>
-        <button class="btn-primary">Find a Mentor</button>
-    </section>
-
-    <!-- Company Logos -->
-    <section class="companies">
-        <p>Trusted by professionals from</p>
-        <div class="company-logos">
-            <span>Google</span>
-            <span>Microsoft</span>
-            <span>Amazon</span>
-            <span>Netflix</span>
-            <span>Spotify</span>
-        </div>
-    </section>
-
-    <!-- Transform Section -->
-    <section class="transform">
-        <h2>Transform your potential</h2>
-        <p>Get personalized advice, career clarity and skill development.</p>
-    </section>
-
-    <!-- Mentor Cards -->
-    <section class="mentors">
-        <h2>Discover Top Mentors</h2>
-        <div class="mentor-container">
-
-            <div class="mentor-card">
-                <img src="https://via.placeholder.com/150">
-                <h3>Sarah Johnson</h3>
-                <p>Product Manager - Google</p>
-                <button class="btn-secondary">Book Session</button>
-            </div>
-
-            <div class="mentor-card">
-                <img src="https://via.placeholder.com/150">
-                <h3>Rahul Mehta</h3>
-                <p>Software Engineer - Amazon</p>
-                <button class="btn-secondary">Book Session</button>
-            </div>
-
-            <div class="mentor-card">
-                <img src="https://via.placeholder.com/150">
-                <h3>Emma Watson</h3>
-                <p>UX Designer - Microsoft</p>
-                <button class="btn-secondary">Book Session</button>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="testimonials">
-        <h2>Loved by our community</h2>
-
-        <div class="testimonial-container">
-            <div class="testimonial-card">
-                <p>"This platform helped me land my dream job!"</p>
-                <h4>- Aditi Sharma</h4>
-            </div>
-
-            <div class="testimonial-card">
-                <p>"Booking sessions was super easy and smooth."</p>
-                <h4>- Karan Singh</h4>
-            </div>
-
-            <div class="testimonial-card">
-                <p>"The video call and chat feature is amazing."</p>
-                <h4>- Priya Verma</h4>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta">
-        <h2>Get started for free in 1 minute</h2>
-        <button class="btn-primary">Join Now</button>
-    </section>
-
-  <!-- New Professional Footer -->
-<footer class="footer">
-    <div class="footer-container">
-
-        <div class="footer-brand">
-            <h2>GuruSetu</h2>
-            <p>On a mission to democratize mentorship for all.</p>
-            <p>Designed and developed by GuruSetu Team</p>
-            <p>© 2026 Mentor Connect</p>
-        </div>
-
-        <div class="footer-column">
-            <h3>Company</h3>
-            <a href="#">About us</a>
-            <a href="#">Contact</a>
-            <a href="#">Partnership</a>
-            <a href="#">Blog</a>
-        </div>
-
-        <div class="footer-column">
-            <h3>Product</h3>
-            <a href="#">Find a mentor</a>
-            <a href="#">Become a mentor</a>
-            <a href="#">Masterclasses</a>
-        </div>
-
-        <div class="footer-column">
-            <h3>Support</h3>
-            <a href="#">FAQs</a>
-            <a href="#">Help center</a>
-            <a href="#">Terms of service</a>
-            <a href="#">Privacy policy</a>
-        </div>
-
-        <div class="footer-column">
-            <h3>Follow us</h3>
-            <a href="#">LinkedIn</a>
-            <a href="#">Instagram</a>
-            <a href="#">YouTube</a>
-        </div>
-
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">G</div>
+      <span>GuruSetu</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#mentors">Mentors</a>
+      <a href="#how-it-works">How It Works</a>
     </div>
+    <div class="nav-actions">
+      <a href="mentor.html" class="btn-ghost">Become a Mentor</a>
+      <a href="mentee.html" class="btn-primary-sm">Get Started</a>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Features</a>
+    <a href="#mentors">Mentors</a>
+    <a href="mentor.html">Become a Mentor</a>
+    <a href="mentee.html" class="btn-primary-sm">Get Started Free</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="pulse-dot"></span>
+    <span>AI-Powered Mentorship Platform</span>
+  </div>
+  <h1 class="hero-title">
+    Reach your goals<br>
+    <span class="gradient-text">10x faster</span><br>
+    with expert mentors
+  </h1>
+  <p class="hero-subtitle">Not random calls. Structured pathways, AI roadmaps, and async mentorship designed around your goal.</p>
+
+  <div class="hero-paths">
+    <a href="mentee.html" class="path-card path-mentee" id="pathMentee">
+      <div class="path-icon-wrap">
+        <img src="https://api.iconify.design/lucide/graduation-cap.svg?color=%237c3aed&width=40" alt="">
+      </div>
+      <div class="path-content">
+        <h3>I'm a Mentee</h3>
+        <p>Pick a goal. Get matched. Start your track.</p>
+        <div class="path-tags">
+          <span>🎯 Goal-based matching</span>
+          <span>🗺️ AI Roadmap</span>
+          <span>📊 Progress tracking</span>
+        </div>
+      </div>
+      <div class="path-arrow">→</div>
+    </a>
+
+    <div class="path-divider">or</div>
+
+    <a href="mentor.html" class="path-card path-mentor" id="pathMentor">
+      <div class="path-icon-wrap mentor">
+        <img src="https://api.iconify.design/lucide/star.svg?color=%2306b6d4&width=40" alt="">
+      </div>
+      <div class="path-content">
+        <h3>I'm a Mentor</h3>
+        <p>Create pathways. Scale your impact async.</p>
+        <div class="path-tags">
+          <span>🧩 Create Pathways</span>
+          <span>⚡ Async feedback</span>
+          <span>📈 Track students</span>
+        </div>
+      </div>
+      <div class="path-arrow cyan">→</div>
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">2,400+</span><span class="stat-label">Students Placed</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num">320+</span><span class="stat-label">Expert Mentors</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num">94%</span><span class="stat-label">Goal Achievement</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Avg Rating</span></div>
+  </div>
+</section>
+
+<!-- Company Trust -->
+<section class="trust-bar">
+  <p class="trust-label">Mentors from world-class companies</p>
+  <div class="trust-logos">
+    <span>Google</span><span>Microsoft</span><span>Amazon</span><span>Meta</span><span>Netflix</span><span>OpenAI</span><span>Flipkart</span><span>Zomato</span>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+  <div class="section-header reveal">
+    <span class="section-pill">Why GuruSetu?</span>
+    <h2>Built different, by design</h2>
+    <p>Every feature is crafted to remove friction and maximize your progress.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal" style="--delay:0ms">
+      <div class="feature-icon" style="--icon-color:#7C3AED">🎯</div>
+      <h3>Goal-Based Matching</h3>
+      <p>You don't pick a mentor first — you pick your goal. Our AI maps you to the perfect mentor and roadmap, killing decision fatigue instantly.</p>
+      <div class="feature-tag">No more scrolling endless profiles</div>
+    </div>
+    <div class="feature-card reveal" style="--delay:100ms">
+      <div class="feature-icon" style="--icon-color:#06B6D4">🧩</div>
+      <h3>Structured Pathways</h3>
+      <p>Mentors build mini programs — not random calls. Each pathway has milestones, tasks, and check-ins for a real outcome.</p>
+      <div class="feature-tag">Mentors become scalable</div>
+    </div>
+    <div class="feature-card reveal" style="--delay:200ms">
+      <div class="feature-icon" style="--icon-color:#F59E0B">📊</div>
+      <h3>Progress Dashboard</h3>
+      <p>See your % completion, skills gained, tasks done, and mentor feedback — all in one addictive dashboard that keeps you moving.</p>
+      <div class="feature-tag">Built for retention</div>
+    </div>
+    <div class="feature-card reveal" style="--delay:300ms">
+      <div class="feature-icon" style="--icon-color:#10B981">⚡</div>
+      <h3>Async Mentorship</h3>
+      <p>Voice notes, async feedback threads, and quick doubt drops. Mentors don't sit on calls all day — and you don't need them to.</p>
+      <div class="feature-tag">4x more mentor capacity</div>
+    </div>
+    <div class="feature-card reveal" style="--delay:400ms">
+      <div class="feature-icon" style="--icon-color:#EF4444">🤖</div>
+      <h3>AI Mentor Assistant</h3>
+      <p>Powered by Groq. Get next-task suggestions, feedback summaries, and instant learning plan generation — not just a chat widget.</p>
+      <div class="feature-tag">Real AI, real value</div>
+    </div>
+    <div class="feature-card reveal" style="--delay:500ms">
+      <div class="feature-icon" style="--icon-color:#8B5CF6">🏆</div>
+      <h3>Proof-of-Work Profiles</h3>
+      <p>Forget bio + experience. Your profile shows completed tracks, real projects, and mentor reviews. Outcome-focused, employer-ready.</p>
+      <div class="feature-tag">Showcases real results</div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works" id="how-it-works">
+  <div class="section-header reveal">
+    <span class="section-pill">How It Works</span>
+    <h2>From goal to outcome in 4 steps</h2>
+  </div>
+  <div class="steps-container">
+    <div class="steps-track mentee-track reveal">
+      <div class="track-label mentee-label">For Mentees</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Pick Your Goal</h4>
+            <p>Choose from curated career goals or define your own</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Get Matched + Roadmap</h4>
+            <p>AI picks the perfect mentor and generates your 4-week plan</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Work Through Tasks</h4>
+            <p>Complete milestones with async check-ins from your mentor</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Show Your Proof</h4>
+            <p>Get a verified proof-of-work profile for employers</p>
+          </div>
+        </div>
+      </div>
+      <a href="mentee.html" class="btn-primary">Start as Mentee →</a>
+    </div>
+
+    <div class="steps-track mentor-track reveal" style="--delay:200ms">
+      <div class="track-label mentor-label">For Mentors</div>
+      <div class="steps">
+        <div class="step cyan">
+          <div class="step-num cyan">1</div>
+          <div class="step-content">
+            <h4>Create Your Pathway</h4>
+            <p>Build a structured 4-week program around your expertise</p>
+          </div>
+        </div>
+        <div class="step-connector cyan"></div>
+        <div class="step cyan">
+          <div class="step-num cyan">2</div>
+          <div class="step-content">
+            <h4>Accept Mentees</h4>
+            <p>AI sends you matched mentees based on your pathway</p>
+          </div>
+        </div>
+        <div class="step-connector cyan"></div>
+        <div class="step cyan">
+          <div class="step-num cyan">3</div>
+          <div class="step-content">
+            <h4>Give Async Feedback</h4>
+            <p>Review tasks and drop voice/text notes on your schedule</p>
+          </div>
+        </div>
+        <div class="step-connector cyan"></div>
+        <div class="step cyan">
+          <div class="step-num cyan">4</div>
+          <div class="step-content">
+            <h4>Scale Your Impact</h4>
+            <p>Mentor 20+ students simultaneously without burnout</p>
+          </div>
+        </div>
+      </div>
+      <a href="mentor.html" class="btn-cyan">Start as Mentor →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Top Mentors -->
+<section class="mentors-section" id="mentors">
+  <div class="section-header reveal">
+    <span class="section-pill">Top Mentors</span>
+    <h2>Learn from the best in the industry</h2>
+    <p>Every mentor is verified, outcome-focused, and async-ready.</p>
+  </div>
+  <div class="mentors-grid">
+    <div class="mentor-card-new reveal" style="--delay:0ms">
+      <div class="mentor-img-wrap">
+        <img src="https://i.pravatar.cc/200?img=47" alt="Priya Sharma">
+        <div class="mentor-badge">Top Rated</div>
+      </div>
+      <div class="mentor-info">
+        <h4>Priya Sharma</h4>
+        <p>Senior Data Scientist · Google</p>
+        <div class="mentor-tags"><span>ML</span><span>Python</span><span>SQL</span></div>
+        <div class="mentor-meta">
+          <span>⭐ 4.9</span>
+          <span>👥 142 students</span>
+          <span>📅 7 yrs exp</span>
+        </div>
+      </div>
+      <a href="mentee.html" class="mentor-cta">View Pathway →</a>
+    </div>
+
+    <div class="mentor-card-new reveal" style="--delay:100ms">
+      <div class="mentor-img-wrap">
+        <img src="https://i.pravatar.cc/200?img=12" alt="Arjun Mehta">
+        <div class="mentor-badge expert">Expert</div>
+      </div>
+      <div class="mentor-info">
+        <h4>Arjun Mehta</h4>
+        <p>Product Manager · Microsoft</p>
+        <div class="mentor-tags"><span>Strategy</span><span>Agile</span><span>UX</span></div>
+        <div class="mentor-meta">
+          <span>⭐ 4.8</span>
+          <span>👥 98 students</span>
+          <span>📅 6 yrs exp</span>
+        </div>
+      </div>
+      <a href="mentee.html" class="mentor-cta">View Pathway →</a>
+    </div>
+
+    <div class="mentor-card-new reveal" style="--delay:200ms">
+      <div class="mentor-img-wrap">
+        <img src="https://i.pravatar.cc/200?img=45" alt="Sneha Kapoor">
+        <div class="mentor-badge rising">Rising Star</div>
+      </div>
+      <div class="mentor-info">
+        <h4>Sneha Kapoor</h4>
+        <p>Full Stack Engineer · Swiggy</p>
+        <div class="mentor-tags"><span>React</span><span>Node.js</span><span>AWS</span></div>
+        <div class="mentor-meta">
+          <span>⭐ 4.7</span>
+          <span>👥 203 students</span>
+          <span>📅 5 yrs exp</span>
+        </div>
+      </div>
+      <a href="mentee.html" class="mentor-cta">View Pathway →</a>
+    </div>
+
+    <div class="mentor-card-new reveal" style="--delay:300ms">
+      <div class="mentor-img-wrap">
+        <img src="https://i.pravatar.cc/200?img=15" alt="Rahul Verma">
+        <div class="mentor-badge faang">FAANG Expert</div>
+      </div>
+      <div class="mentor-info">
+        <h4>Rahul Verma</h4>
+        <p>Staff Engineer · Amazon</p>
+        <div class="mentor-tags"><span>DSA</span><span>System Design</span><span>FAANG</span></div>
+        <div class="mentor-meta">
+          <span>⭐ 4.9</span>
+          <span>👥 87 students</span>
+          <span>📅 9 yrs exp</span>
+        </div>
+      </div>
+      <a href="mentee.html" class="mentor-cta">View Pathway →</a>
+    </div>
+
+    <div class="mentor-card-new reveal" style="--delay:400ms">
+      <div class="mentor-img-wrap">
+        <img src="https://i.pravatar.cc/200?img=44" alt="Kavya Nair">
+        <div class="mentor-badge founder">Founder</div>
+      </div>
+      <div class="mentor-info">
+        <h4>Kavya Nair</h4>
+        <p>Startup Founder · YC W23</p>
+        <div class="mentor-tags"><span>Fundraising</span><span>GTM</span><span>Product</span></div>
+        <div class="mentor-meta">
+          <span>⭐ 4.8</span>
+          <span>👥 56 students</span>
+          <span>📅 4 yrs exp</span>
+        </div>
+      </div>
+      <a href="mentee.html" class="mentor-cta">View Pathway →</a>
+    </div>
+
+    <div class="mentor-card-new reveal" style="--delay:500ms">
+      <div class="mentor-img-wrap">
+        <img src="https://i.pravatar.cc/200?img=11" alt="Dev Patel">
+        <div class="mentor-badge ai">AI Expert</div>
+      </div>
+      <div class="mentor-info">
+        <h4>Dev Patel</h4>
+        <p>ML Engineer · OpenAI</p>
+        <div class="mentor-tags"><span>LLMs</span><span>PyTorch</span><span>MLOps</span></div>
+        <div class="mentor-meta">
+          <span>⭐ 4.9</span>
+          <span>👥 176 students</span>
+          <span>📅 5 yrs exp</span>
+        </div>
+      </div>
+      <a href="mentee.html" class="mentor-cta">View Pathway →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="section-header reveal">
+    <span class="section-pill">Success Stories</span>
+    <h2>Real outcomes, real people</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card-new reveal">
+      <div class="testimonial-stars">★★★★★</div>
+      <p>"I picked 'Crack Data Science Internship' as my goal. In 4 weeks I had a structured roadmap, weekly tasks, and feedback from Priya. Got my Google internship offer on week 5."</p>
+      <div class="testimonial-author">
+        <img src="https://i.pravatar.cc/60?img=22" alt="">
+        <div>
+          <strong>Aditi Sharma</strong>
+          <span>Data Science Intern · Google</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card-new reveal" style="--delay:100ms">
+      <div class="testimonial-stars">★★★★★</div>
+      <p>"The async model is a game changer. My mentor Arjun would review my PRDs at 11pm and drop a 3-minute voice note. More value than any 1:1 call I've had before."</p>
+      <div class="testimonial-author">
+        <img src="https://i.pravatar.cc/60?img=31" alt="">
+        <div>
+          <strong>Karan Singh</strong>
+          <span>Associate PM · Razorpay</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card-new reveal" style="--delay:200ms">
+      <div class="testimonial-stars">★★★★★</div>
+      <p>"The proof-of-work profile is what got me interviews. Employers could see exactly what I built, what I learned, and that I completed a structured track — not just another bootcamp grad."</p>
+      <div class="testimonial-author">
+        <img src="https://i.pravatar.cc/60?img=38" alt="">
+        <div>
+          <strong>Priya Verma</strong>
+          <span>Frontend Engineer · Swiggy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="final-cta">
+  <div class="cta-glow"></div>
+  <div class="cta-content reveal">
+    <h2>Ready to hit your goal?</h2>
+    <p>Join 2,400+ mentees who are crushing their targets with structured mentorship.</p>
+    <div class="cta-buttons">
+      <a href="mentee.html" class="btn-primary-lg">Find My Mentor →</a>
+      <a href="mentor.html" class="btn-outline-lg">Become a Mentor</a>
+    </div>
+    <p class="cta-sub">No login required · Free to start · AI-powered matching</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer-new">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo"><div class="logo-icon">G</div><span>GuruSetu</span></div>
+      <p>Democratizing mentorship for the next billion professionals.</p>
+    </div>
+    <div class="footer-links">
+      <div><h5>Platform</h5><a href="mentee.html">Find a Mentor</a><a href="mentor.html">Become a Mentor</a><a href="#features">Features</a></div>
+      <div><h5>Company</h5><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a></div>
+      <div><h5>Support</h5><a href="#">Help Center</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 GuruSetu · Built to make mentorship accessible for everyone</div>
 </footer>
 
-<script src="../js/main.js"></script>
+<script src="../js/landing.js"></script>
 </body>
 </html>

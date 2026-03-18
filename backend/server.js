@@ -27,6 +27,7 @@ app.get('/', (req, res) => {
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/mentors', require('./routes/mentors'));
 app.use('/api/bookings', require('./routes/booking'));
+app.use('/api/ai', require('./routes/ai'));
 
 // Socket.io — Chat
 const chatRooms = {};

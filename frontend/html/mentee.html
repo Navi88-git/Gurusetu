@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuruSetu — Find Your Path</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/mentee.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar scrolled">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">G</div><span>GuruSetu</span>
+    </a>
+    <div class="nav-steps" id="navSteps">
+      <div class="nav-step active" data-step="1">1. Pick Goal</div>
+      <div class="nav-step-line"></div>
+      <div class="nav-step" data-step="2">2. Get Matched</div>
+      <div class="nav-step-line"></div>
+      <div class="nav-step" data-step="3">3. Your Roadmap</div>
+    </div>
+    <a href="index.html" class="btn-ghost-sm">← Back</a>
+  </div>
+</nav>
+
+<!-- STEP 1: Goal Selection -->
+<section class="step-section" id="step1">
+  <div class="step-container">
+    <div class="step-header">
+      <div class="step-badge">Step 1 of 3</div>
+      <h1>What's your goal?</h1>
+      <p>Pick the outcome you want. Our AI will build your perfect roadmap and match you with the right mentor.</p>
+    </div>
+
+    <div class="goals-grid" id="goalsGrid">
+      <div class="goal-card" data-goal="Crack a Data Science Internship at a top company">
+        <div class="goal-emoji">📊</div>
+        <div class="goal-content">
+          <h3>Crack Data Science Internship</h3>
+          <p>ML fundamentals, Python, SQL, case studies</p>
+          <div class="goal-meta"><span>⏱ 4 weeks</span><span>🎯 High demand</span></div>
+        </div>
+        <div class="goal-check">✓</div>
+      </div>
+
+      <div class="goal-card" data-goal="Break into Product Management from a non-PM background">
+        <div class="goal-emoji">🧭</div>
+        <div class="goal-content">
+          <h3>Switch to Product Management</h3>
+          <p>PRDs, user research, agile, PM interviews</p>
+          <div class="goal-meta"><span>⏱ 4 weeks</span><span>🔥 Trending</span></div>
+        </div>
+        <div class="goal-check">✓</div>
+      </div>
+
+      <div class="goal-card" data-goal="Learn Full Stack Web Development from scratch in 60 days">
+        <div class="goal-emoji">💻</div>
+        <div class="goal-content">
+          <h3>Learn Web Dev in 60 Days</h3>
+          <p>HTML, CSS, React, Node.js, databases</p>
+          <div class="goal-meta"><span>⏱ 8 weeks</span><span>🚀 Beginner friendly</span></div>
+        </div>
+        <div class="goal-check">✓</div>
+      </div>
+
+      <div class="goal-card" data-goal="Get a Software Engineering job at a FAANG company">
+        <div class="goal-emoji">🏆</div>
+        <div class="goal-content">
+          <h3>Crack FAANG Interview</h3>
+          <p>DSA, system design, behaviorals, mock interviews</p>
+          <div class="goal-meta"><span>⏱ 6 weeks</span><span>⚡ High intensity</span></div>
+        </div>
+        <div class="goal-check">✓</div>
+      </div>
+
+      <div class="goal-card" data-goal="Launch my own startup from idea to first 100 users">
+        <div class="goal-emoji">🚀</div>
+        <div class="goal-content">
+          <h3>Launch My Startup</h3>
+          <p>Validation, MVP, GTM, fundraising basics</p>
+          <div class="goal-meta"><span>⏱ 4 weeks</span><span>💡 For founders</span></div>
+        </div>
+        <div class="goal-check">✓</div>
+      </div>
+
+      <div class="goal-card" data-goal="Master AI and Machine Learning engineering skills">
+        <div class="goal-emoji">🤖</div>
+        <div class="goal-content">
+          <h3>Master AI/ML Engineering</h3>
+          <p>Deep learning, LLMs, MLOps, PyTorch</p>
+          <div class="goal-meta"><span>⏱ 6 weeks</span><span>🧠 Advanced</span></div>
+        </div>
+        <div class="goal-check">✓</div>
+      </div>
+
+      <div class="goal-card" data-goal="Get a UX Design role by building a strong portfolio">
+        <div class="goal-emoji">🎨</div>
+        <div class="goal-content">
+          <h3>Break into UX Design</h3>
+          <p>Figma, design thinking, portfolio, case studies</p>
+          <div class="goal-meta"><span>⏱ 4 weeks</span><span>✏️ Creative path</span></div>
+        </div>
+        <div class="goal-check">✓</div>
+      </div>
+
+      <div class="goal-card custom-goal-card" id="customGoalCard">
+        <div class="goal-emoji">✏️</div>
+        <div class="goal-content">
+          <h3>Something else...</h3>
+          <p>Type your own goal and let AI build your plan</p>
+          <input type="text" id="customGoalInput" placeholder="e.g. Get promoted to Senior Engineer" maxlength="120">
+        </div>
+        <div class="goal-check">✓</div>
+      </div>
+    </div>
+
+    <div class="step-actions">
+      <button class="btn-match" id="matchBtn" disabled>
+        <span id="matchBtnText">Select a goal to continue</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2: Loading + Matching -->
+<section class="step-section hidden" id="step2">
+  <div class="step-container narrow">
+    <div class="matching-loader" id="matchingLoader">
+      <div class="loader-orb"></div>
+      <h2>GuruBot is working...</h2>
+      <div class="loader-steps">
+        <div class="loader-step" id="ls1">🔍 Analyzing your goal</div>
+        <div class="loader-step" id="ls2">🧠 Generating your roadmap</div>
+        <div class="loader-step" id="ls3">🎯 Finding the best mentor match</div>
+        <div class="loader-step" id="ls4">✅ Personalizing your experience</div>
+      </div>
+    </div>
+
+    <div class="match-result hidden" id="matchResult">
+      <div class="match-header">
+        <div class="match-badge">✨ Perfect Match Found</div>
+        <h2>Your Mentor</h2>
+        <p id="matchReason" class="match-reason"></p>
+      </div>
+      <div class="mentor-match-cards" id="mentorMatchCards"></div>
+      <button class="btn-match" id="viewRoadmapBtn">View My Roadmap →</button>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3: Roadmap + AI Chat -->
+<section class="step-section hidden" id="step3">
+  <div class="step-container wide">
+    <div class="roadmap-layout">
+      <!-- Left: Roadmap -->
+      <div class="roadmap-main">
+        <div class="roadmap-header">
+          <div class="roadmap-goal-tag" id="roadmapGoalTag"></div>
+          <h2>Your 4-Week Roadmap</h2>
+          <p id="roadmapMentorCredit"></p>
+        </div>
+
+        <div class="skills-chips" id="skillsChips"></div>
+
+        <div class="weeks-timeline" id="weeksTimeline">
+          <div class="roadmap-skeleton">
+            <div class="skel-bar"></div><div class="skel-bar short"></div>
+            <div class="skel-bar"></div><div class="skel-bar short"></div>
+          </div>
+        </div>
+
+        <div class="mentor-tip-box hidden" id="mentorTipBox">
+          <div class="tip-avatar" id="tipAvatar"></div>
+          <div class="tip-content">
+            <span class="tip-label">Mentor's Tip</span>
+            <p id="mentorTipText"></p>
+          </div>
+        </div>
+
+        <div class="roadmap-cta">
+          <button class="btn-start-track" id="startTrackBtn">🚀 Start This Track →</button>
+          <p class="roadmap-cta-sub">Saved automatically · No login needed · AI-powered check-ins</p>
+        </div>
+      </div>
+
+      <!-- Right: AI Chat -->
+      <div class="ai-sidebar">
+        <div class="ai-header">
+          <div class="ai-avatar-wrap">
+            <div class="ai-avatar">🤖</div>
+            <div class="ai-status"></div>
+          </div>
+          <div>
+            <h4>GuruBot</h4>
+            <span>AI Mentor Assistant · Powered by Groq</span>
+          </div>
+        </div>
+        <div class="ai-messages" id="aiMessages">
+          <div class="ai-message bot">
+            <div class="ai-bubble">👋 I'm GuruBot! Ask me anything about your goal, roadmap, or career path. I'm here to help you succeed!</div>
+          </div>
+        </div>
+        <div class="ai-input-wrap">
+          <input type="text" id="aiInput" placeholder="Ask GuruBot anything..." autocomplete="off">
+          <button id="aiSendBtn">
+            <img src="https://api.iconify.design/lucide/send.svg?color=%23ffffff&width=18" alt="Send">
+          </button>
+        </div>
+        <p class="ai-powered-by">⚡ Powered by Groq · llama-3.1-8b-instant</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dashboard Preview Modal -->
+<div class="modal-overlay hidden" id="dashModal">
+  <div class="modal-box">
+    <div class="modal-icon">🎉</div>
+    <h3>Track Started!</h3>
+    <p>Your progress has been saved. Head to your dashboard to track milestones, complete tasks, and get mentor feedback.</p>
+    <a href="mentee-dashboard.html" class="btn-match" style="display:inline-block;text-align:center;">Go to Dashboard →</a>
+    <button class="modal-close" id="modalClose">Maybe later</button>
+  </div>
+</div>
+
+<script src="../js/mentee.js"></script>
+</body>
+</html>

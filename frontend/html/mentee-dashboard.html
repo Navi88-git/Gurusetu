@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuruSetu — My Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/mentee.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar scrolled">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">G</div><span>GuruSetu</span>
+    </a>
+    <div class="nav-dash-links">
+      <a href="mentee-dashboard.html" class="dash-link active">Dashboard</a>
+      <a href="mentee.html" class="dash-link">My Track</a>
+    </div>
+    <div class="nav-user">
+      <div class="user-avatar">ME</div>
+      <span class="user-name" id="userName">Mentee</span>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-layout">
+
+  <!-- Sidebar -->
+  <aside class="dash-sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">My Progress</div>
+      <div class="progress-ring-wrap">
+        <svg class="progress-ring" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="10"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="url(#ringGrad)" stroke-width="10"
+            stroke-dasharray="327" stroke-dashoffset="327" stroke-linecap="round"
+            id="progressRing" style="transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset 1.5s ease"/>
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7c3aed"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="ring-label">
+          <span class="ring-percent" id="ringPercent">0%</span>
+          <span class="ring-sub">Complete</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">My Mentor</div>
+      <div class="sidebar-mentor" id="sidebarMentor">
+        <div class="sidebar-mentor-loading">Loading...</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Quick Stats</div>
+      <div class="quick-stats">
+        <div class="qs-item"><span class="qs-num" id="qsTasks">0</span><span class="qs-label">Tasks Done</span></div>
+        <div class="qs-item"><span class="qs-num" id="qsWeeks">0/4</span><span class="qs-label">Weeks</span></div>
+        <div class="qs-item"><span class="qs-num" id="qsStreak">🔥 0</span><span class="qs-label">Day Streak</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <a href="mentee.html" class="sidebar-btn">+ New Goal</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dash-main">
+
+    <!-- Header -->
+    <div class="dash-header">
+      <div>
+        <h1 id="dashTitle">Your Dashboard</h1>
+        <p id="dashGoal" class="dash-goal-text"></p>
+      </div>
+      <div class="dash-header-actions">
+        <button class="btn-share" id="shareBtn">📤 Share Profile</button>
+      </div>
+    </div>
+
+    <!-- Week Cards -->
+    <div class="dash-section">
+      <h3 class="dash-section-title">📅 Your 4-Week Track</h3>
+      <div class="dash-weeks" id="dashWeeks">
+        <div class="week-skeleton"></div>
+        <div class="week-skeleton"></div>
+        <div class="week-skeleton"></div>
+        <div class="week-skeleton"></div>
+      </div>
+    </div>
+
+    <!-- Skills + Feedback -->
+    <div class="dash-grid-2">
+      <div class="dash-card">
+        <h3 class="dash-section-title">🧠 Skills You'll Gain</h3>
+        <div class="skills-list" id="dashSkills"></div>
+      </div>
+
+      <div class="dash-card">
+        <h3 class="dash-section-title">💬 Mentor Feedback</h3>
+        <div class="feedback-list" id="feedbackList">
+          <div class="feedback-item">
+            <div class="feedback-avatar">M</div>
+            <div class="feedback-text">
+              <strong>Your Mentor</strong>
+              <p>Complete Week 1 tasks to unlock personalized feedback from your mentor.</p>
+            </div>
+          </div>
+        </div>
+        <button class="btn-ask-mentor" id="askMentorBtn">Ask a Question →</button>
+      </div>
+    </div>
+
+    <!-- Proof of Work Profile -->
+    <div class="dash-card pow-card">
+      <div class="pow-header">
+        <div>
+          <h3>🏆 Your Proof-of-Work Profile</h3>
+          <p>This is what employers see — built automatically as you complete your track.</p>
+        </div>
+        <button class="btn-pow-preview" id="powPreviewBtn">Preview →</button>
+      </div>
+      <div class="pow-items" id="powItems">
+        <div class="pow-item locked">
+          <div class="pow-icon">📊</div>
+          <div class="pow-content">
+            <strong>Track Completion Certificate</strong>
+            <span>Unlocks when 80% complete</span>
+          </div>
+          <div class="pow-lock">🔒</div>
+        </div>
+        <div class="pow-item locked">
+          <div class="pow-icon">🛠️</div>
+          <div class="pow-content">
+            <strong>Project Showcase</strong>
+            <span>Unlocks on Week 3 milestone</span>
+          </div>
+          <div class="pow-lock">🔒</div>
+        </div>
+        <div class="pow-item locked">
+          <div class="pow-icon">⭐</div>
+          <div class="pow-content">
+            <strong>Mentor Verified Review</strong>
+            <span>Unlocks when track is complete</span>
+          </div>
+          <div class="pow-lock">🔒</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Chat Section -->
+    <div class="dash-card ai-card">
+      <div class="ai-card-header">
+        <div class="ai-avatar-sm">🤖</div>
+        <div>
+          <h3>GuruBot — AI Mentor</h3>
+          <span>Ask anything · Powered by Groq</span>
+        </div>
+      </div>
+      <div class="ai-messages" id="dashAiMessages">
+        <div class="ai-message bot">
+          <div class="ai-bubble">Hey! How's your track going? Ask me for task tips, motivation, or career advice. I'm here! 🚀</div>
+        </div>
+      </div>
+      <div class="ai-input-wrap">
+        <input type="text" id="dashAiInput" placeholder="Ask GuruBot..." autocomplete="off">
+        <button id="dashAiSend">
+          <img src="https://api.iconify.design/lucide/send.svg?color=%23ffffff&width=18" alt="Send">
+        </button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Share Modal -->
+<div class="modal-overlay hidden" id="shareModal">
+  <div class="modal-box">
+    <h3>📤 Share Your Profile</h3>
+    <p>Show your progress to mentors, employers, and peers.</p>
+    <div class="share-link-box">
+      <span id="shareLink">gurusetu.app/profile/mentee-xxx</span>
+      <button id="copyLinkBtn">Copy</button>
+    </div>
+    <div class="share-btns">
+      <button class="share-btn-social linkedin">Share on LinkedIn</button>
+      <button class="share-btn-social twitter">Share on Twitter</button>
+    </div>
+    <button class="modal-close" id="shareClose">Close</button>
+  </div>
+</div>
+
+<script src="../js/mentee-dashboard.js"></script>
+</body>
+</html>
