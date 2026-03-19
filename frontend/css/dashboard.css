@@ -137,3 +137,50 @@
   .nav-dash-links{display:none}
 }
 @media(max-width:500px){.dash-weeks{grid-template-columns:1fr 1fr}}
+
+/* ===== NEW ADDITIONS (state-managed UI) ===== */
+.sidebar-book-btn{font-size:0.75rem;font-weight:700;color:#D4A843;background:rgba(212,168,67,0.08);border:1px solid rgba(212,168,67,0.18);border-radius:8px;padding:7px;text-align:center;cursor:pointer;transition:all 0.25s;width:100%;font-family:'Outfit',sans-serif}
+.sidebar-book-btn:hover{background:rgba(212,168,67,0.16);transform:translateY(-2px)}
+.sidebar-mentor-loading{font-size:0.8rem;color:var(--text-muted);line-height:1.6}
+.sidebar-mentor-loading a{color:#A89FFF}
+
+/* AI Messages */
+.ai-messages{display:flex;flex-direction:column;gap:10px;padding:16px;max-height:240px;overflow-y:auto;scroll-behavior:smooth}
+.ai-messages::-webkit-scrollbar{width:3px}.ai-messages::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:3px}
+.ai-message{display:flex;max-width:88%}
+.ai-message.bot{align-self:flex-start}
+.ai-message.user{align-self:flex-end;flex-direction:row-reverse}
+.ai-bubble{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px 12px 12px 4px;padding:9px 13px;font-size:0.8rem;line-height:1.65;animation:bubbleIn 0.3s ease}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(5px) scale(0.97)}to{opacity:1;transform:none}}
+.ai-message.user .ai-bubble{background:rgba(124,58,237,0.15);border-color:rgba(124,58,237,0.25);border-radius:12px 12px 4px 12px}
+.ai-bubble.loading{display:flex;gap:4px;align-items:center;padding:12px 13px}
+.ai-dot{width:5px;height:5px;background:rgba(255,255,255,0.3);border-radius:50%;animation:dotB 1.2s infinite}
+.ai-dot:nth-child(2){animation-delay:0.2s}.ai-dot:nth-child(3){animation-delay:0.4s}
+@keyframes dotB{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+.ai-input-wrap{display:flex;gap:8px;padding:12px 16px;border-top:1px solid rgba(255,255,255,0.06)}
+#dashAiInput{flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:9px;color:#EEEEF5;font-size:0.82rem;padding:9px 13px;outline:none;font-family:'Inter',sans-serif;transition:border-color 0.2s}
+#dashAiInput:focus{border-color:rgba(124,58,237,0.5)}
+#dashAiInput::placeholder{color:rgba(255,255,255,0.25)}
+#dashAiSend{width:36px;height:36px;background:#7C6AFF;border:none;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;color:white;font-size:1rem}
+#dashAiSend:hover{transform:scale(1.08);background:#A89FFF}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.82);backdrop-filter:blur(18px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn 0.2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-overlay.hidden{display:none}
+.modal-box{background:#0b0b1e;border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:36px;text-align:center;max-width:440px;width:100%;position:relative;animation:popMod 0.35s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes popMod{from{transform:scale(0.87);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-box h3{font-family:'Outfit',sans-serif;font-size:1.35rem;font-weight:800;margin-bottom:10px;color:#EEEEF5}
+.modal-box>p{font-size:0.86rem;color:#6A6A90;line-height:1.75;margin-bottom:24px}
+.modal-close{background:none;border:none;color:#6A6A90;font-size:0.82rem;cursor:pointer;margin-top:12px;font-family:'Inter',sans-serif;transition:color 0.2s;display:block;width:100%;text-align:center}
+.modal-close:hover{color:#EEEEF5}
+#copyLinkBtn{background:#7C6AFF;color:white;border:none;font-size:0.75rem;font-weight:700;padding:6px 14px;border-radius:8px;cursor:pointer;transition:all 0.2s;font-family:'Outfit',sans-serif;white-space:nowrap}
+#copyLinkBtn:hover{background:#A89FFF}
+
+/* Toast */
+.gs-toast{position:fixed;bottom:24px;right:24px;z-index:9999;padding:13px 22px;border-radius:14px;font-size:0.84rem;font-weight:600;font-family:'Inter',sans-serif;backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,0.5)}
+.gs-toast.success{background:rgba(46,216,167,0.14);border:1px solid rgba(46,216,167,0.3);color:#2ED8A7}
+.gs-toast.warn{background:rgba(212,168,67,0.14);border:1px solid rgba(212,168,67,0.3);color:#D4A843}
+
+/* Week Detail Modal */
+@keyframes popIn{from{transform:scale(0.87) translateY(10px);opacity:0}to{transform:none;opacity:1}}
